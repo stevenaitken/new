@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Video</title>
+    <meta name="description" content="A responsive video example using HTML5 and CSS.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+   <div id="loader-overlay" class="loader-overlay" aria-hidden="false" aria-label="Loading content">
+       <div class="spinner" role="status" aria-live="polite">
+           <span class="visually-hidden">Loading…</span>
+       </div>
+   </div>
+   <header role="banner" aria-label="Site header">
+       <div class="header-content">
+           <h2 class="logo">VidFlow</h2>
+           <nav role="navigation" aria-label="Main navigation">
+               <ul>
+                   <li><a href="#">Home</a></li>
+                   <li><a href="#">Gallery</a></li>
+                   <li><a href="#">About</a></li>
+               </ul>
+           </nav>
+       </div>
+   </header>
+   <main role="main" aria-label="Main content">
+    <h1>Responsive Video</h1>
+    <p>This video demonstrates responsive design principles. The video container uses an aspect ratio technique to maintain its 16:9 proportions across all screen sizes. Whether you're viewing on a desktop, tablet, or mobile device, the video will automatically scale to fit while preserving its original aspect ratio and preventing distortion.</p>
+    <div class="video-container" role="region" aria-label="Video player">
+        <video autoplay controls aria-label="Color grading demonstration video">
+            <source src="video/colourgrading.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+   </main>
+   <footer role="contentinfo" aria-label="Site footer">
+       <p>&copy; 2026 Responsive Video Showcase. Demonstrating modern web design principles.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const overlay = document.getElementById('loader-overlay');
+    const video = document.querySelector('.video-container video');
+
+    function hideOverlay() {
+        if (!overlay) return;
+        overlay.classList.add('loaded');
+        overlay.setAttribute('aria-hidden', 'true');
+        // remove from DOM after transition
+        setTimeout(() => { if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 700);
+    }
+
+    // If there's a video, wait for it to be ready enough to play
+    if (video) {
+        if (video.readyState >= 2) {
+            hideOverlay();
+        } else {
+            // try several events that indicate readiness
+            ['loadeddata','loadedmetadata','canplay'].forEach(evt => video.addEventListener(evt, hideOverlay, { once: true }));
+            // fallback: timeout to avoid long wait
+            setTimeout(hideOverlay, 4500);
+        }
+    } else {
+        // no video: hide after DOM is ready
+        setTimeout(hideOverlay, 300);
+    }
+});
+</script>
+
+</body>
+</html>
